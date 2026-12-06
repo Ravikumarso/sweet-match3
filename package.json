@@ -1,18 +1,11 @@
 {
   "name": "sweet-match3",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "Sweet Match 3 — Developed by RAVI",
+  "author": "RAVI",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "phaser": "^3.90.0"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-basic-ssl": "^1.2.0",
-    "vite": "^6.1.0"
-  }
+  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build", "preview": "vite preview" },
+  "dependencies": { "phaser": "^3.90.0" },
+  "devDependencies": { "vite": "^6.1.0" }
 }
