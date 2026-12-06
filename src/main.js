@@ -207,7 +207,7 @@ class Game extends Phaser.Scene {
   fill() {
     do {
       this.g = [];
-      for (let r = 0; r < N; r++) { this.g[r] = []; for (let c = 0; c < N; c++) { let t; do t = this.rnd(); while ((c > 1 && this.g[r][c - 1].t === t && this.g[r][c - 2].t === t) || (r > 1 && this.g[r - 1][c].t === t && this.g[r - 2][c].t === t); this.g[r][c] = { t, s: 0 }; } }
+      for (let r = 0; r < N; r++) { this.g[r] = []; for (let c = 0; c < N; c++) { let t; do { t = this.rnd(); } while ((c > 1 && this.g[r][c - 1].t === t && this.g[r][c - 2].t === t) || (r > 1 && this.g[r - 1][c].t === t && this.g[r - 2][c].t === t)); this.g[r][c] = { t, s: 0 }; } }
     } while (!this.hintMove());
   }
   mk(cell, x, y) {
@@ -392,10 +392,10 @@ class Game extends Phaser.Scene {
     c.add([sh, g, this.add.text(W / 2, H / 2 - h / 2 + 60, title, T(40, "#ffe28a")).setOrigin(.5), this.add.text(W / 2, H / 2 - h / 2 + 195, sub, { fontFamily: FONT, fontSize: "20px", fontStyle: "bold", color: "#fff" }).setOrigin(.5)]);
     if (st != null) { stars(this, W / 2, H / 2 - h / 2 + 130, st, 54); this.children.list.slice(-3).forEach(x => c.add(x)); }
     buttons.forEach((b, i) => c.add(btn(this, W / 2, H / 2 - h / 2 + 270 + i * 84, 310, 66, b[0], b[1], b[2], 24)));
-    c.setScale(.7).setAlpha(0); this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 280, ease: "Back.easeOut" });
+    this.panelC = c; c.setScale(.7).setAlpha(0); this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 280, ease: "Back.easeOut" });
     c.setPosition(0, 0); c.x = (W / 2) * .3; c.y = (H / 2) * .3; this.tweens.add({ targets: c, x: 0, y: 0, duration: 280, ease: "Back.easeOut" });
   }
-  pause() { if (this.busy || this.modal || this.over) return; this.panel("PAUSED", CREDIT, null, [["RESUME", 0x2fb457, () => { this.modal = false; this.panelC && this.panelC.destroy(); this.scene.restart({ level: this.lv }); }], ["RESTART", 0xff8a3d, () => go(this, "Game", { level: this.lv })], ["MENU", 0x7b45c9, () => go(this, "Levels")]]); }
+  pause() { if (this.busy || this.modal || this.over) return; this.panel("PAUSED", CREDIT, null, [["RESUME", 0x2fb457, () => { this.modal = false; this.panelC && this.panelC.destroy(); this.panelC = null; this.hintTimer(); }], ["RESTART", 0xff8a3d, () => go(this, "Game", { level: this.lv })], ["MENU", 0x7b45c9, () => go(this, "Levels")]]); }
   win() {
     this.over = true; sfx("win"); vib(80);
     const ratio = this.moves / this.L.moves, st = 1 + (ratio > .2) + (ratio > .4), coins = 50 + this.moves * 5;
